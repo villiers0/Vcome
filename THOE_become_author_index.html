@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The history of earth - 密码验证</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .password-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e5ee;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #f7f9fc;
+        }
+
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #4d7cfe;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(77, 124, 254, 0.1);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, #4d7cfe, #6a11cb);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 15px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            min-height: 20px;
+            font-size: 14px;
+        }
+
+        .success-message {
+            color: #2ecc71;
+            margin-top: 15px;
+            min-height: 20px;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #4d7cfe;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>这是属于你们的故事</h1>
+        <p class="description">我记得我跟你们说过密码。</p>
+
+        <form id="passwordForm">
+            <div class="password-container">
+                <input type="password" id="passwordInput" placeholder="输入验证密码" required>
+                <button type="button" class="toggle-password" id="togglePassword">👁️</button>
+            </div>
+            <button type="submit" class="submit-btn">验证身份</button>
+        </form>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <a href="index.html" class="back-link">← 返回主页面</a>
+
+        <p class="hint">提示：密码区分大小写，请确保输入正确</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordForm = document.getElementById('passwordForm');
+            const passwordInput = document.getElementById('passwordInput');
+            const togglePassword = document.getElementById('togglePassword');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+
+            // 切换密码可见性
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                togglePassword.textContent = type === 'password' ? '👁️' : '🔒';
+            });
+
+            // 表单提交事件
+            passwordForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // 清除之前的消息
+                errorMessage.textContent = '';
+                successMessage.textContent = '';
+
+                const enteredPassword = passwordInput.value.trim();
+                const correctPassword = 'yqdjz114514';
+
+                // 验证密码
+                if (enteredPassword === correctPassword) {
+                    successMessage.textContent = '密码正确！正在跳转...';
+
+                    // 延迟跳转以显示成功消息
+                    setTimeout(function() {
+                        window.location.href = 'The history of earth_index.html';
+                    }, 1000);
+                } else {
+                    errorMessage.textContent = '密码错误，请重试。';
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            });
+
+            // 页面加载后自动聚焦到密码输入框
+            passwordInput.focus();
+        });
+    </script>
+</body>

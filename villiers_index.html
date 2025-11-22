@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>.villiers设定集</title>
+    <link rel="stylesheet" href="Vcome_styles_main.css">
+    <link rel="stylesheet" href="Vocme_scripts_villiers.css">
+    <style>
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #8b4513;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>.villiers设定集</h1>
+        </header>
+
+        <div class="nav-bar">
+            <button onclick="navigateTo('index.html')">起始页面</button>
+            <button onclick="showSection('double-kings')">双王</button>
+            <button onclick="showSection('glory')">荣光</button>
+            <button onclick="showSection('afterglow')">余晖</button>
+            <button onclick="showSection('severe')">凛冬</button>
+            <button onclick="showSection('火种')">火种</button>
+            <button onclick="showSection('终点')">终点</button>
+            <button onclick="showSection('故我')">故我</button>
+            <button onclick="showSection('旧日')">旧日</button>
+        </div>
+
+        <div id="content">
+            <!-- 内容将通过JavaScript动态加载 -->
+        </div>
+
+        <!-- 编辑器模态框 -->
+        <div id="editorModal" class="modal">
+            <div class="modal-content">
+                <h3>编辑设定</h3>
+                <textarea id="settingContent" placeholder="请输入设定内容..."></textarea>
+                <div>
+                    <button onclick="saveSetting()">保存</button>
+                    <button onclick="closeEditor()">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+            <p>© 2025 韦莉尔斯 - 所有角色设定均为原创</p>
+    </footer>
+
+    <script src="Vcome_scripts_main.js"></script>
+    <script src="Vcome_scripts_villiers.js"></script>
+</body>
+</html>

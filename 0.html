@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致歉页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            height: 100vh;
+            /* 淡樱粉到淡蓝的渐变背景 */
+            background: linear-gradient(90deg, #ffc0cb 0%, #ffb6c1 30%, #e6f3ff 70%, #add8e6 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 添加一些装饰性的浮动元素 */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .circle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 15%;
+            left: 8%;
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(4) {
+            width: 40px;
+            height: 40px;
+            bottom: 25%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .circle:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            top: 50%;
+            left: 5%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* 主要内容容器 */
+        .apology-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* 装饰性图标 */
+        .icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #ff69b4;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .content-text {
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 30px;
+            text-align: left;
+            padding: 0 10px;
+        }
+
+        .content-text p {
+            margin-bottom: 15px;
+        }
+
+        .completion-text {
+            font-weight: bold;
+            color: #ff69b4;
+            font-size: 18px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* 首页链接样式 */
+        .home-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #ff69b4, #87ceeb);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .home-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+            background: linear-gradient(45deg, #ff1493, #4169e1);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .apology-container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .content-text {
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            .icon {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 浮动装饰元素 -->
+    <div class="floating-elements">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- 主要内容 -->
+    <div class="apology-container">
+        <div class="icon">🙏</div>
+        <h1>致歉与说明</h1>
+
+        <div class="content-text">
+            <p>确实第一次做这个经验不足，只能做一个很简陋的网站，我没有想到做这个这么难，而且真的很累，</p>
+            <p>所以目前只有一个可以供大家写东西的地方，但是我保证后面会加很多有趣的东西。</p>
+            <p>我只是需要一点时间。</p>
+        </div>
+
+        <div class="completion-text">(villiers)</div>
+
+        <a href="index.html" class="home-link">返回首页</a>
+    </div>
+</body>
+</html>
+
